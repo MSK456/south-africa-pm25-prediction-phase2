@@ -1,0 +1,4 @@
+Put the WAQI yearly files here before running run_all.py
+(waqi-covid19-airqualitydata-2019.csv to -2025.csv, and optionally -2026.csv).
+Download link and instructions: Section 3.1 of phase2/README.md.
+They are not included: about 930 MB in total, and WAQI asks users to download them from its portal.
