@@ -1,0 +1,12 @@
+Step,Seconds,Minutes
+Fetch / load ERA5 meteorology,1,0
+Causal preprocessing 2019-2025,13,0
+"RQ1/RQ2 baselines, GBDTs, ablations, LOCO, unmonitored",1482,25
+RQ1/RQ2 ST-GNN,908,15
+Multi-horizon forecasting + CQR,179,3
+RQ4 longitudinal 2023-2025 + 2026 forecast,436,7
+RQ3 leakage-free AQI classification,2058,34
+TreeSHAP and residual diagnostics,22,0
+Statistics and tables,12,0
+Figures,12,0
+Total,5124,85

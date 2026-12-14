@@ -1,0 +1,2 @@
+model,featureset,rmse_2022_obs,rule
+LightGBM,F1+F2+F3,16.820956336108274,lowest observed-row RMSE on the 2022 hold-out (train 2019-2021)

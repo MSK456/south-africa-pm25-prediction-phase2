@@ -1,0 +1,213 @@
+
+[1/10] Fetch / load ERA5 meteorology
+Using cached ERA5 weather (52020 rows, 2019-01-01 to 2026-11-29)
+    (1 s)
+
+[2/10] Causal preprocessing 2019-2025
+=== Causal preprocessing (2019-2025) ===
+  waqi-covid19-airqualitydata-2019.csv: 45,345 ZA rows
+  waqi-covid19-airqualitydata-2020.csv: 49,754 ZA rows
+  waqi-covid19-airqualitydata-2021.csv: 48,857 ZA rows
+  waqi-covid19-airqualitydata-2022.csv: 41,638 ZA rows
+  waqi-covid19-airqualitydata-2023.csv: 45,016 ZA rows
+  waqi-covid19-airqualitydata-2024.csv: 29,829 ZA rows
+  waqi-covid19-airqualitydata-2025.csv: 23,686 ZA rows
+  waqi-covid19-airqualitydata-2026.csv: 28,836 ZA rows
+  Saved panel za_pm25_2019_2025.csv: 30,684 rows, 27,422 in span, 21,958 observed
+  Saved 2026 holdout observations: 2481 rows (to 2026-12-05)
+ Year  Active cities  Observed rows  Imputed %                                      Not reporting
+ 2019             12           3566   6.941545                                               none
+ 2020             12           3964   9.744991                                               none
+ 2021             12           3693  15.684932                                               none
+ 2022             12           2990  31.735160                                               none
+ 2023             11           3175  26.385347                                        East London
+ 2024             10           2492  25.299760                          East London, Richards Bay
+ 2025              8           2078  25.493008 Bloemfontein, Klerksdorp, Middelburg, Richards Bay
+    (6 s)
+
+[3/10] RQ1/RQ2 baselines, GBDTs, ablations, LOCO, unmonitored
+
+--- Leakage audit (Table 2) ---
+                                               Variant    Model  RMSE (all rows)  N all  RMSE (observed)  N observed
+(a) Phase 1 replica: mean impute + test early stopping CatBoost        26.217754   3981        29.464547        2990
+                 (b) + inner-validation early stopping CatBoost        26.802385   3981        30.169961        2990
+(a) Phase 1 replica: mean impute + test early stopping  XGBoost        26.237885   3981        29.651183        2990
+                 (b) + inner-validation early stopping  XGBoost        26.605660   3981        29.961105        2990
+                  (c) + causal imputation (raw target) CatBoost        26.855739   4380        30.699952        2990
+                (d) + winsorized target (>500 clipped) CatBoost        26.265737   4380        29.850493        2990
+                  (c) + causal imputation (raw target)  XGBoost        26.590143   4380        30.577017        2990
+                (d) + winsorized target (>500 clipped)  XGBoost        26.546679   4380        30.542856        2990
+
+--- Temporal benchmark, train 2019-2021, test 2022 ---
+  F1               CatBoost  RMSE obs= 29.850
+  F1               XGBoost   RMSE obs= 30.543
+  F1               LightGBM  RMSE obs= 30.233
+  F1+F2            CatBoost  RMSE obs= 21.060
+  F1+F2            XGBoost   RMSE obs= 21.479
+  F1+F2            LightGBM  RMSE obs= 21.491
+  F1+F2+F3lag      CatBoost  RMSE obs= 19.488
+  F1+F2+F3lag      XGBoost   RMSE obs= 19.171
+  F1+F2+F3lag      LightGBM  RMSE obs= 19.148
+  F1+F2+F3         CatBoost  RMSE obs= 17.281
+  F1+F2+F3         XGBoost   RMSE obs= 17.157
+  F1+F2+F3         LightGBM  RMSE obs= 16.821
+  F1+F2+F3+F4      CatBoost  RMSE obs= 17.281
+  F1+F2+F3+F4      XGBoost   RMSE obs= 17.130
+  F1+F2+F3+F4      LightGBM  RMSE obs= 16.932
+  F1+F2+F3+F4      Ridge     RMSE obs= 18.832
+  F1+F2+F3+F4      RF        RMSE obs= 17.493
+  F1+F2+F3+F4+F5   CatBoost  RMSE obs= 17.034
+  F1+F2+F3+F4+F5   XGBoost   RMSE obs= 17.387
+  F1+F2+F3+F4+F5   LightGBM  RMSE obs= 16.984
+
+--- Leave-one-city-out (2019-2022) ---
+  Bloemfontein    CatB/Coords=61.3 | CatB/F3 wea=46.2 | CatB/F3+F4 =39.8 | CatB/F3+F4 =53.4 | Ligh/Coords=58.5 | Ligh/F3 wea=46.5 | Ligh/F3+F4 =39.8 | Ligh/F3+F4 =48.9 | XGBo/Coords=59.7
+  Cape Town       CatB/Coords=13.4 | CatB/F3 wea=12.4 | CatB/F3+F4 =14.4 | CatB/F3+F4 =13.0 | Ligh/Coords=13.7 | Ligh/F3 wea=12.6 | Ligh/F3+F4 =19.4 | Ligh/F3+F4 =13.3 | XGBo/Coords=13.4
+  Durban          CatB/Coords=35.2 | CatB/F3 wea=35.1 | CatB/F3+F4 =33.3 | CatB/F3+F4 =35.6 | Ligh/Coords=28.9 | Ligh/F3 wea=32.9 | Ligh/F3+F4 =29.6 | Ligh/F3+F4 =31.5 | XGBo/Coords=40.1
+  East London     CatB/Coords=38.6 | CatB/F3 wea=31.7 | CatB/F3+F4 =31.3 | CatB/F3+F4 =31.9 | Ligh/Coords=32.5 | Ligh/F3 wea=32.0 | Ligh/F3+F4 =31.5 | Ligh/F3+F4 =31.4 | XGBo/Coords=32.2
+  Johannesburg    CatB/Coords=21.5 | CatB/F3 wea=21.9 | CatB/F3+F4 =18.3 | CatB/F3+F4 =18.1 | Ligh/Coords=20.8 | Ligh/F3 wea=26.7 | Ligh/F3+F4 =19.1 | Ligh/F3+F4 =20.4 | XGBo/Coords=21.5
+  Klerksdorp      CatB/Coords=38.0 | CatB/F3 wea=47.5 | CatB/F3+F4 =46.6 | CatB/F3+F4 =50.1 | Ligh/Coords=36.7 | Ligh/F3 wea=44.7 | Ligh/F3+F4 =45.6 | Ligh/F3+F4 =48.5 | XGBo/Coords=17.6
+  Middelburg      CatB/Coords=44.4 | CatB/F3 wea=44.1 | CatB/F3+F4 =41.8 | CatB/F3+F4 =43.4 | Ligh/Coords=44.0 | Ligh/F3 wea=43.8 | Ligh/F3+F4 =42.8 | Ligh/F3+F4 =43.5 | XGBo/Coords=42.0
+  Port Elizabeth  CatB/Coords=14.5 | CatB/F3 wea=15.1 | CatB/F3+F4 =20.9 | CatB/F3+F4 =16.5 | Ligh/Coords=17.0 | Ligh/F3 wea=13.7 | Ligh/F3+F4 =17.4 | Ligh/F3+F4 =15.2 | XGBo/Coords=13.9
+  Pretoria        CatB/Coords=25.6 | CatB/F3 wea=23.6 | CatB/F3+F4 =20.6 | CatB/F3+F4 =21.5 | Ligh/Coords=26.3 | Ligh/F3 wea=25.6 | Ligh/F3+F4 =21.0 | Ligh/F3+F4 =22.3 | XGBo/Coords=30.0
+  Richards Bay    CatB/Coords=42.1 | CatB/F3 wea=33.9 | CatB/F3+F4 =34.4 | CatB/F3+F4 =33.6 | Ligh/Coords=47.1 | Ligh/F3 wea=34.6 | Ligh/F3+F4 =31.9 | Ligh/F3+F4 =34.8 | XGBo/Coords=18.7
+  Vereeniging     CatB/Coords=33.8 | CatB/F3 wea=19.3 | CatB/F3+F4 =20.6 | CatB/F3+F4 =18.5 | Ligh/Coords=36.4 | Ligh/F3 wea=22.8 | Ligh/F3+F4 =19.8 | Ligh/F3+F4 =20.5 | XGBo/Coords=35.3
+  Worcester       CatB/Coords=15.6 | CatB/F3 wea=17.0 | CatB/F3+F4 =23.7 | CatB/F3+F4 =19.3 | Ligh/Coords=14.7 | Ligh/F3 wea=20.0 | Ligh/F3+F4 =24.0 | Ligh/F3+F4 =17.9 | XGBo/Coords=13.4
+
+--- 2022 estimates for unmonitored municipalities ---
+model               CatBoost  ...                  
+featureset  Coords (Phase 1)  ... F3+F4 weather+IDW
+City                          ...                  
+Kimberley              51.49  ...             43.73
+Kuruman                50.12  ...             40.14
+Lebowakgomo            51.01  ...             49.84
+Mahikeng               66.35  ...             44.04
+Upington               51.08  ...             43.40
+Vryburg                50.12  ...             42.34
+
+[6 rows x 6 columns]
+    (653 s)
+
+[4/10] RQ1/RQ2 ST-GNN
+  temporal ST-GNN gcn: RMSE obs=18.348 epochs=29 (13s)
+  temporal ST-GNN gat: RMSE obs=18.198 epochs=29 (27s)
+  LOCO ST-GNN Bloemfontein    RMSE obs=55.877 epochs=52 (60s)
+  LOCO ST-GNN Cape Town       RMSE obs=14.402 epochs=34 (82s)
+  LOCO ST-GNN Durban          RMSE obs=38.118 epochs=34 (104s)
+  LOCO ST-GNN East London     RMSE obs=30.934 epochs=27 (121s)
+  LOCO ST-GNN Johannesburg    RMSE obs=23.675 epochs=58 (157s)
+  LOCO ST-GNN Klerksdorp      RMSE obs=67.887 epochs=27 (174s)
+  LOCO ST-GNN Middelburg      RMSE obs=62.788 epochs=33 (196s)
+  LOCO ST-GNN Port Elizabeth  RMSE obs=15.132 epochs=34 (218s)
+  LOCO ST-GNN Pretoria        RMSE obs=37.328 epochs=47 (251s)
+  LOCO ST-GNN Richards Bay    RMSE obs=37.420 epochs=21 (265s)
+  LOCO ST-GNN Vereeniging     RMSE obs=22.165 epochs=46 (294s)
+  LOCO ST-GNN Worcester       RMSE obs=12.997 epochs=58 (330s)
+City
+Kimberley      30.17
+Kuruman        53.51
+Lebowakgomo    42.95
+Mahikeng       43.17
+Upington       25.66
+Vryburg        27.20
+Name: pred, dtype: float64
+ST-GNN total time 368s
+    (368 s)
+
+[5/10] Multi-horizon forecasting + CQR
+  h= 1: RMSE=18.991 persistence=23.416 PICP=79.9 MPIW=40.6
+  h= 3: RMSE=26.653 persistence=32.585 PICP=80.1 MPIW=54.4
+  h= 7: RMSE=28.373 persistence=32.028 PICP=78.7 MPIW=55.6
+  h=14: RMSE=28.670 persistence=34.676 PICP=79.3 MPIW=56.5
+  h=30: RMSE=30.824 persistence=37.514 PICP=79.7 MPIW=58.5
+    (74 s)
+
+[6/10] RQ4 longitudinal 2023-2025 + 2026 forecast
+  locked configuration: {'model': 'LightGBM', 'featureset': 'F1+F2+F3', 'rmse_2022_obs': 16.820956336108274, 'rule': 'lowest observed-row RMSE on the 2022 hold-out (train 2019-2021)'}
+  2023: Adaptive=17.11 PICP=79.7 | Static=17.11 PICP=79.1 | Walk-forward=17.11 PICP=79.1 | lambda*=0.0
+  2024: Adaptive=43.60 PICP=77.2 | Static=43.81 PICP=68.7 | Walk-forward=43.91 PICP=69.9 | lambda*=0.25
+  2025: Adaptive=18.63 PICP=82.2 | Static=21.64 PICP=78.8 | Walk-forward=19.06 PICP=87.2 | lambda*=0.25
+  annual-issue 2022: RMSE prior=30.23 (n=2990, cities=12, CQR q=nan)
+  annual-issue 2023: RMSE prior=27.49 (n=3175, cities=12, CQR q=12.22)
+  annual-issue 2024: RMSE prior=52.36 (n=2492, cities=11, CQR q=10.55)
+  annual-issue 2025: RMSE prior=34.38 (n=2067, cities=10, CQR q=18.12)
+  annual-issue 2026: forecast only (8 cities, CQR q=4.55)
+  2026 ex-post check: 2172 observed days, RMSE prior=27.18
+    (188 s)
+
+[7/10] RQ3 leakage-free AQI classification
+  Train<=2021 / Test 2022 t+1 AQI6: done (118s)
+  Train<=2021 / Test 2022 t+1 Risk4: done (161s)
+  Train<=2021 / Test 2022 t+1 Alert: done (181s)
+  Train<=2021 / Test 2022 t+3 AQI6: done (303s)
+  Train<=2021 / Test 2022 t+3 Risk4: done (346s)
+  Train<=2021 / Test 2022 t+3 Alert: done (365s)
+  Train<=2022 / Test 2023-2025 t+1 AQI6: done (510s)
+  Train<=2022 / Test 2023-2025 t+1 Risk4: done (559s)
+  Train<=2022 / Test 2023-2025 t+1 Alert: done (579s)
+  Train<=2022 / Test 2023-2025 t+3 AQI6: done (728s)
+  Train<=2022 / Test 2023-2025 t+3 Risk4: done (777s)
+  Train<=2022 / Test 2023-2025 t+3 Alert: done (798s)
+  classification total 798s
+    (799 s)
+
+[8/10] TreeSHAP and residual diagnostics
+               feature  mean_abs_shap            group  mean_abs_shap_Highveld  mean_abs_shap_Coastal
+               pm_lag1          8.755 F2 short-term PM                   9.098                  7.735
+                  ema7          7.345 F2 short-term PM                   7.907                  6.204
+           roll30_mean          5.256 F2 short-term PM                   5.585                  4.334
+              temp_max          2.393   F3 meteorology                   2.471                  2.279
+               blh_min          2.356   F3 meteorology                   2.446                  2.293
+ventilation_index_lag1          1.875   F3 meteorology                   2.119                  1.530
+    precipitation_lag1          1.409   F3 meteorology                   1.554                  1.277
+    diurnal_temp_range          1.305   F3 meteorology                   1.230                  1.551
+     ventilation_index          1.261   F3 meteorology                   1.348                  1.170
+                wind_v          1.207   F3 meteorology                   1.357                  1.070
+  wind_speed_mean_lag1          0.977   F3 meteorology                   1.156                  0.546
+ surface_pressure_lag1          0.972   F3 meteorology                   1.136                  0.726
+    (7 s)
+
+[9/10] Statistics and tables
+  built table1
+  built data_quality
+  built table2
+  built table3
+  built table4
+  built table5
+  built table5e
+  built table6
+  built table7
+  built supplementary
+    (3 s)
+
+[10/10] Figures
+  saved fig1_phase2_architecture.png
+  saved fig2_meteorology_and_drift.png
+  saved fig3_ablation_feature_groups.png
+  saved fig4_loco_and_unmonitored.png
+  saved fig5_longitudinal_2023_2025_eval.png
+  saved fig6_forecast_2026_conformal.png
+  saved fig7_leakfree_classification_cm.png
+  saved fig8_shap_explainability.png
+  saved fig9_error_regimes_residuals.png
+  saved fig10_multihorizon.png
+  saved fig11_drift_by_city.png
+    (4 s)
+
+[paper] regenerating numbers.tex and auditing
+wrote 161 macros to C:\Users\HP\Downloads\ML_Shaheed\phase1_handoff_for_phase2\phase2\paper\numbers.tex
+checked 161 macros, 11 tex files, 36 citations
+PASS
+
+Runtime per step:
+        1 s  Fetch / load ERA5 meteorology
+        6 s  Causal preprocessing 2019-2025
+      653 s  RQ1/RQ2 baselines, GBDTs, ablations, LOCO, unmonitored
+      368 s  RQ1/RQ2 ST-GNN
+       74 s  Multi-horizon forecasting + CQR
+      188 s  RQ4 longitudinal 2023-2025 + 2026 forecast
+      799 s  RQ3 leakage-free AQI classification
+        7 s  TreeSHAP and residual diagnostics
+        3 s  Statistics and tables
+        4 s  Figures
+     2104 s  total
