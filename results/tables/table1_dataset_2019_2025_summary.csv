@@ -1,0 +1,8 @@
+Year,Active cities,Span rows,Observed rows,Imputed %,Mean PM2.5 (obs),Outliers >500,Not reporting
+2019,12,3832,3566,6.9,57.0,2,none
+2020,12,4392,3964,9.7,51.4,0,none
+2021,12,4380,3693,15.7,51.1,0,none
+2022,12,4380,2990,31.7,55.3,0,none
+2023,11,4313,3175,26.4,58.5,0,East London
+2024,10,3336,2492,25.3,57.5,6,"East London, Richards Bay"
+2025,8,2789,2078,25.5,56.9,0,"Bloemfontein, Klerksdorp, Middelburg, Richards Bay"

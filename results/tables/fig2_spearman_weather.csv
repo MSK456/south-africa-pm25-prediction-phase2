@@ -1,0 +1,15 @@
+region,var,rho
+Highveld,Temperature,-0.2763021395679502
+Highveld,Rel. humidity,-0.35373780787378656
+Highveld,Wind speed,-0.16061788961190085
+Highveld,Boundary layer,-0.20005051277733282
+Highveld,Ventilation idx,-0.21625135468679282
+Highveld,Precipitation,-0.3468477276820941
+Highveld,Solar radiation,-0.20502215797693266
+Coastal,Temperature,0.04997984369509249
+Coastal,Rel. humidity,0.037554649246984435
+Coastal,Wind speed,-0.2418465933044448
+Coastal,Boundary layer,-0.4113315538716666
+Coastal,Ventilation idx,-0.3661517842934475
+Coastal,Precipitation,-0.1692485913858331
+Coastal,Solar radiation,-0.040887940561517906
