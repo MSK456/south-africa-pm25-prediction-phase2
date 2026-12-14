@@ -1,0 +1,18 @@
+Year,Strategy,Task,RMSE,MAE,Bias,PICP %,MPIW,N,Cities
+2023,Adaptive,next day,17.110,11.727,-1.002,79.654,37.321,3175,11
+2023,Static,next day,17.110,11.727,-1.002,79.150,36.654,3175,11
+2023,Walk-forward,next day,17.110,11.727,-1.002,79.150,36.654,3175,11
+2024,Adaptive,next day,43.601,20.786,5.242,77.167,48.835,2492,10
+2024,Static,next day,43.808,20.980,5.361,68.740,41.414,2492,10
+2024,Walk-forward,next day,43.905,21.092,5.298,69.904,41.592,2492,10
+2025,Adaptive,next day,18.633,12.045,-0.918,82.243,41.496,2078,8
+2025,Static,next day,21.642,12.643,-3.052,78.826,35.563,2078,8
+2025,Walk-forward,next day,19.063,12.124,-1.329,87.247,46.494,2078,8
+2023,Phase 1 recursive forecast,annual issue,28.786,19.730,-2.655,--,--,3175,11
+2023,Annual-issue (climatological weather),annual issue,27.489,19.243,-5.310,82.394,58.874,3175,11
+2023,"Annual-issue (actual ERA5 weather, diagnostic)",annual issue,21.925,14.931,-5.856,--,--,3175,11
+2024,Annual-issue (climatological weather),annual issue,52.363,25.909,-6.269,72.632,51.130,2492,10
+2024,"Annual-issue (actual ERA5 weather, diagnostic)",annual issue,53.118,27.661,5.130,--,--,2492,10
+2025,Annual-issue (climatological weather),annual issue,34.381,20.661,-8.898,89.308,81.341,2067,7
+2025,"Annual-issue (actual ERA5 weather, diagnostic)",annual issue,31.354,17.410,-7.614,--,--,2067,7
+2026 (ex post),Annual-issue (climatological weather),annual issue,27.126,19.449,-4.910,67.094,41.034,2182,8
