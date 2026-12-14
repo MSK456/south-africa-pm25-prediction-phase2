@@ -1,0 +1,10 @@
+Variant,Model,RMSE (all rows),N all,RMSE (observed),N observed
+Phase 1 frozen result (reported),CatBoost,26.218,--,--,--
+(a) Phase 1 replica: mean impute + test early stopping,CatBoost,26.218,3981,29.465,2990
+(b) + inner-validation early stopping,CatBoost,26.802,3981,30.170,2990
+(a) Phase 1 replica: mean impute + test early stopping,XGBoost,26.238,3981,29.651,2990
+(b) + inner-validation early stopping,XGBoost,26.606,3981,29.961,2990
+(c) + causal imputation (raw target),CatBoost,26.856,4380,30.700,2990
+(d) + winsorized target (>500 clipped),CatBoost,26.266,4380,29.850,2990
+(c) + causal imputation (raw target),XGBoost,26.590,4380,30.577,2990
+(d) + winsorized target (>500 clipped),XGBoost,26.547,4380,30.543,2990

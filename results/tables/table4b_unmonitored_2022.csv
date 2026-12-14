@@ -1,0 +1,7 @@
+City,Phase 1,Coords CB,F3+F4 CB,F3+F4 CB daily SD,F3+F4 LGBM,F3+F4 noXY CB,ST-GNN,Nearest station,Nearest 2022 obs mean
+Kimberley,52.141,51.491,38.896,15.986,43.730,36.937,30.174,Bloemfontein (143 km),68.960
+Kuruman,52.141,50.123,38.227,14.671,40.139,36.808,53.510,Bloemfontein (323 km),68.960
+Lebowakgomo,51.610,51.011,54.527,17.606,49.835,46.269,42.948,Middelburg (175 km),48.720
+Mahikeng,75.887,66.354,39.404,13.825,44.040,39.324,43.166,Klerksdorp (151 km),22.952
+Upington,52.141,51.078,40.499,15.522,43.402,43.155,25.663,Bloemfontein (483 km),68.960
+Vryburg,52.141,50.123,40.449,15.228,42.338,38.059,27.198,Klerksdorp (193 km),22.952
