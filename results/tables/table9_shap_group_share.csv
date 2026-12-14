@@ -1,0 +1,4 @@
+group,mean_abs_shap,mean_abs_shap_Highveld,mean_abs_shap_Coastal
+F1 calendar/annual,4.3,4.9,3.5
+F2 short-term PM,49.4,49.1,48.5
+F3 meteorology,46.3,46.0,48.0
