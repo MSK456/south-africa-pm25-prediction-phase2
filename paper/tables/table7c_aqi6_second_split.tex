@@ -1,0 +1,54 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+Split & Horizon & Model & Imbalance & Accuracy & Balanced Acc & Macro F1 & Event recall ($>$100) \\
+\midrule
+Train$<$=2021 / Test 2022 & t+1 & Persistence & - & 70.346 & 46.212 & 0.462 & 49.446 \\
+Train$<$=2021 / Test 2022 & t+1 & LogReg & Unweighted & 75.210 & 48.118 & 0.505 & 31.365 \\
+Train$<$=2021 / Test 2022 & t+1 & LogReg & Balanced & 71.050 & 56.512 & 0.499 & 70.480 \\
+Train$<$=2021 / Test 2022 & t+1 & LogReg & SMOTE & 74.136 & 55.630 & 0.523 & 52.768 \\
+Train$<$=2021 / Test 2022 & t+1 & SVM & Unweighted & 74.103 & 44.322 & 0.445 & 28.413 \\
+Train$<$=2021 / Test 2022 & t+1 & SVM & Balanced & 68.870 & 54.988 & 0.484 & 75.646 \\
+Train$<$=2021 / Test 2022 & t+1 & SVM & SMOTE & 73.130 & 54.353 & 0.511 & 54.982 \\
+Train$<$=2021 / Test 2022 & t+1 & KNN & Unweighted & 72.828 & 42.469 & 0.429 & 30.627 \\
+Train$<$=2021 / Test 2022 & t+1 & KNN & SMOTE & 68.366 & 48.549 & 0.428 & 59.779 \\
+Train$<$=2021 / Test 2022 & t+1 & DT & Unweighted & 71.687 & 46.359 & 0.477 & 38.376 \\
+Train$<$=2021 / Test 2022 & t+1 & DT & Balanced & 64.475 & 53.423 & 0.445 & 79.705 \\
+Train$<$=2021 / Test 2022 & t+1 & DT & SMOTE & 67.964 & 50.241 & 0.451 & 65.314 \\
+Train$<$=2021 / Test 2022 & t+1 & RF & Unweighted & 74.572 & 44.720 & 0.451 & 31.734 \\
+Train$<$=2021 / Test 2022 & t+1 & RF & Balanced & 71.687 & 54.000 & 0.506 & 63.469 \\
+Train$<$=2021 / Test 2022 & t+1 & RF & SMOTE & 72.996 & 51.237 & 0.502 & 47.232 \\
+Train$<$=2021 / Test 2022 & t+1 & CatBoost & Unweighted & 75.109 & 48.758 & 0.498 & 42.435 \\
+Train$<$=2021 / Test 2022 & t+1 & CatBoost & Balanced & 72.492 & 55.363 & 0.518 & 69.373 \\
+Train$<$=2021 / Test 2022 & t+1 & CatBoost & SMOTE & 74.572 & 55.899 & 0.538 & 53.875 \\
+Train$<$=2021 / Test 2022 & t+1 & XGBoost & Unweighted & 74.505 & 44.757 & 0.461 & 38.745 \\
+Train$<$=2021 / Test 2022 & t+1 & XGBoost & Balanced & 74.203 & 51.510 & 0.513 & 53.506 \\
+Train$<$=2021 / Test 2022 & t+1 & XGBoost & SMOTE & 74.673 & 52.814 & 0.532 & 50.185 \\
+Train$<$=2021 / Test 2022 & t+1 & LightGBM & Unweighted & 74.237 & 47.004 & 0.492 & 38.007 \\
+Train$<$=2021 / Test 2022 & t+1 & LightGBM & Balanced & 73.767 & 48.533 & 0.486 & 50.554 \\
+Train$<$=2021 / Test 2022 & t+1 & LightGBM & SMOTE & 74.371 & 50.283 & 0.516 & 45.756 \\
+Train$<$=2021 / Test 2022 & t+3 & Persistence & - & 60.648 & 38.685 & 0.389 & 29.889 \\
+Train$<$=2021 / Test 2022 & t+3 & LogReg & Unweighted & 70.064 & 40.186 & 0.407 & 9.963 \\
+Train$<$=2021 / Test 2022 & t+3 & LogReg & Balanced & 62.842 & 50.523 & 0.419 & 60.517 \\
+Train$<$=2021 / Test 2022 & t+3 & LogReg & SMOTE & 66.925 & 46.831 & 0.417 & 35.793 \\
+Train$<$=2021 / Test 2022 & t+3 & SVM & Unweighted & 70.773 & 39.673 & 0.387 & 15.867 \\
+Train$<$=2021 / Test 2022 & t+3 & SVM & Balanced & 62.909 & 52.493 & 0.444 & 64.945 \\
+Train$<$=2021 / Test 2022 & t+3 & SVM & SMOTE & 68.377 & 48.560 & 0.440 & 39.483 \\
+Train$<$=2021 / Test 2022 & t+3 & KNN & Unweighted & 67.533 & 35.729 & 0.355 & 19.557 \\
+Train$<$=2021 / Test 2022 & t+3 & KNN & SMOTE & 63.449 & 47.862 & 0.398 & 56.827 \\
+Train$<$=2021 / Test 2022 & t+3 & DT & Unweighted & 63.618 & 40.179 & 0.393 & 36.162 \\
+Train$<$=2021 / Test 2022 & t+3 & DT & Balanced & 60.479 & 43.873 & 0.372 & 60.517 \\
+Train$<$=2021 / Test 2022 & t+3 & DT & SMOTE & 62.538 & 38.010 & 0.345 & 45.756 \\
+Train$<$=2021 / Test 2022 & t+3 & RF & Unweighted & 68.815 & 40.816 & 0.391 & 25.830 \\
+Train$<$=2021 / Test 2022 & t+3 & RF & Balanced & 65.373 & 47.334 & 0.429 & 49.077 \\
+Train$<$=2021 / Test 2022 & t+3 & RF & SMOTE & 67.297 & 44.555 & 0.419 & 36.531 \\
+Train$<$=2021 / Test 2022 & t+3 & CatBoost & Unweighted & 68.748 & 43.250 & 0.439 & 22.878 \\
+Train$<$=2021 / Test 2022 & t+3 & CatBoost & Balanced & 64.630 & 48.236 & 0.432 & 50.185 \\
+Train$<$=2021 / Test 2022 & t+3 & CatBoost & SMOTE & 67.904 & 47.671 & 0.442 & 37.269 \\
+Train$<$=2021 / Test 2022 & t+3 & XGBoost & Unweighted & 68.410 & 40.864 & 0.422 & 22.878 \\
+Train$<$=2021 / Test 2022 & t+3 & XGBoost & Balanced & 66.284 & 46.299 & 0.444 & 38.376 \\
+Train$<$=2021 / Test 2022 & t+3 & XGBoost & SMOTE & 67.364 & 45.064 & 0.433 & 33.210 \\
+Train$<$=2021 / Test 2022 & t+3 & LightGBM & Unweighted & 68.107 & 41.285 & 0.421 & 24.723 \\
+Train$<$=2021 / Test 2022 & t+3 & LightGBM & Balanced & 66.487 & 44.019 & 0.435 & 33.210 \\
+Train$<$=2021 / Test 2022 & t+3 & LightGBM & SMOTE & 66.993 & 43.590 & 0.427 & 27.306 \\
+\bottomrule
+\end{tabular}
