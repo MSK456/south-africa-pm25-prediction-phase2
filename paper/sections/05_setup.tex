@@ -1,0 +1,58 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\textbf{Data.} We downloaded the WAQI annual files for 2019 to 2025 \cite{waqi} and kept
+the South African rows (\NZArows{} rows for 2019 to 2022 alone, all species). After
+causal preprocessing the PM2.5 panel has \NSpanRows{} city-days within the reporting spans
+of the twelve stations, and \NObsRows{} of them are observed. Table~\ref{tab:data} lists
+the active stations, the imputed share and the outlier count per year. We retrieved ERA5
+weather for all eighteen locations. Open-Meteo returns no boundary layer height for
+January to June 2024, and we leave those values missing. Regions come from the data: a
+city is \emph{coastal} if within 50~km of the coast, \emph{Highveld} if
+above 1000~m, and \emph{inland lowland} otherwise (Worcester).
+
+\begin{table*}[!t]
+\centering
+\caption{Dataset after causal preprocessing (12 WAQI stations). Imputed \%: share of
+city-days within each station's reporting span that were filled causally.}
+\label{tab:data}
+\scriptsize
+\input{tables/table1_dataset_2019_2025_summary.tex}
+\end{table*}
+
+\textbf{Held-out 2026 data and data-quality screen.} We read the 2026 WAQI file
+(observations up to \LastDateTwentySix{}, \NRowsTwentySix{} city-days in
+\NCitiesTwentySix{} cities) only to score the 2026 forecast. After computing the 2023 to
+2025 results, we also screened every city and season. A city-season is listed if its
+October to February mean is at least twice the 2019 to 2022 value of the same city, or if
+one value above 300 repeats on 3 or more days in a row. We added this screen after seeing
+the 2024 result. It changes no model, training set or headline number, and we use it only
+to explain per-city errors. It lists Pretoria in 2024 to 2025 and East London in 2025 to
+2026 (ratio \ElRatio{}, from a median of \ElReadings{} readings per day).
+
+\textbf{Splits.} For RQ1 we train on 2019 to 2021 and test on 2022, the date split of the
+base paper. For RQ2 we use twelve LOCO folds over 2019 to 2022. The held-out city's own
+PM2.5 is never an input, and the IDW pool excludes it. Unmonitored towns are estimated for
+2022 with a model trained on all twelve stations. For RQ3 we train up to 2021
+and test on 2022, and train up to 2022 and test on 2023 to 2025. For RQ4 the test
+years are 2023, 2024 and 2025, with the three strategies of Section~\ref{sec:method}. The
+multi-horizon backtest refits at the start of each quarter of 2022 (rolling origin
+\cite{tashman2000}).
+
+\textbf{Metrics and tests.} For regression we report RMSE and MAE on observed days, with
+the unclipped value as truth. For the 80\% intervals we report PICP (the share of
+observations inside the interval) and MPIW (the mean width). For classification we report
+accuracy, balanced accuracy, macro precision, recall and F1, ROC-AUC and PR-AUC
+(one-vs-rest macro averages), and the recall of days with AQI above 100. Confidence
+intervals come from a paired circular block bootstrap over dates (blocks of 7 days, 1000
+resamples) \cite{kunsch1989}. It keeps all cities of a day together and preserves part of
+the serial correlation. Paired differences are tested with the Wilcoxon signed-rank test
+\cite{wilcoxon1945} on per-day differences in mean squared error.
+
+\textbf{Implementation.} We use Python 3.12 with scikit-learn \cite{pedregosa2011},
+CatBoost, XGBoost, LightGBM, PyTorch \cite{paszke2019} (CPU), SHAP \cite{lundberg2017shap}
+and imbalanced-learn \cite{lemaitre2017}, with seed 42 everywhere. Boosters get at
+most 2000 rounds with a patience of 100. For the ST-GNN we use 32 hidden units and two graph layers over a
+14-day window, with dropout 0.1 and a cap of 60 epochs. On an ordinary laptop CPU (Intel
+Core i5-1245U, 16~GB RAM) the whole pipeline, \texttt{run\_all.py}, finishes in
+\RuntimeMin{} minutes.

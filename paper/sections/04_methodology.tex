@@ -1,0 +1,133 @@
+\section{Proposed Methodology}
+\label{sec:method}
+
+Fig.~\ref{fig:arch} gives an overview of the pipeline. Each part below replaces one step
+of the base pipeline \cite{morapedi2023}, and the new parts are marked.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=5.59in]{figures/fig1_phase2_architecture.png}
+\caption{Phase 2 pipeline. Every input derived from PM2.5 is shifted by at least one day,
+early stopping uses a validation window inside the training period, and no choice is
+made on 2023 to 2025 data.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Causal preprocessing (new)}
+Let $y_{i,t}$ be the WAQI daily median PM2.5 AQI of city $i$ on UTC day $t$, and let
+$m_{i,t}\in\{0,1\}$ mark whether it is missing (\texttt{is\_imputed}). We fill only
+gaps between a city's first and last observation. If the last observed value is
+at most three days old, we carry it forward. Otherwise we use the median of all earlier
+observations of the same city and calendar month, and if there are none, the median of
+all earlier observations. The fill therefore uses only $\{y_{i,s}: s<t\}$, while the base
+pipeline used the mean of the full period. Values above 500, the top of the US EPA AQI
+scale, are flagged as sensor sentinels. Feature inputs and the default training target
+are winsorized at 500, but every evaluation uses the unclipped observed value. Models are
+trained only on observed targets ($m_{i,t}=0$).
+
+\subsection{Leak-free feature groups (new: F2 to F5)}
+\textbf{F1} is the base paper's feature set: seven calendar fields and the annual lags
+$y_{i,t-364}, y_{i,t-728}, y_{i,t-1092}$.
+\textbf{F2} adds $\sin/\cos$ encodings of day of year and day of week, short lags
+$y_{i,t-k}$ for $k\in\{1,2,3,7,14\}$, 7- and 30-day rolling means, a 7-day rolling
+standard deviation and a 7-day exponential moving average. All of them are computed on
+the series shifted by one day.
+\textbf{F3} adds daily ERA5 weather \cite{hersbach2020} from Open-Meteo \cite{openmeteo}:
+temperature, humidity, dew point, pressure, wind, precipitation, shortwave radiation, and
+the mean and minimum boundary layer height (BLH). It also adds stability proxies (diurnal
+temperature range, dew-point depression, wind components and the ventilation index
+$\mathrm{VI}=\mathrm{BLH}\times$ wind speed), one-day lags, and three-day rolling wind and
+precipitation. Same-day weather works as a perfect forecast, so the variant F3lag keeps
+only lagged weather.
+\textbf{F4} adds latitude, longitude, elevation, distance to the coast and a neighbour
+signal from inverse distance weighting (IDW) \cite{shepard1968}:
+\begin{equation}
+\hat{y}^{\mathrm{IDW}}_{i,t-1}=\frac{\sum_{j\in\mathcal{V}_{\mathrm{tr}}\setminus\{i\}} w_{ij}\,(1-m_{j,t-1})\,y_{j,t-1}}
+{\sum_{j\in\mathcal{V}_{\mathrm{tr}}\setminus\{i\}} w_{ij}\,(1-m_{j,t-1})},\quad w_{ij}=d_{ij}^{-2},
+\label{eq:idw}
+\end{equation}
+where $d_{ij}$ is the great-circle distance and $\mathcal{V}_{\mathrm{tr}}$ is the set of
+stations in the current training pool. A held-out or unmonitored city thus never feeds
+its own feature, and imputed values are never used. A 7-day variant uses each station's
+mean over $t-7,\dots,t-1$.
+\textbf{F5} adds the previous day's WAQI \textit{pm10}, \textit{no2}, \textit{so2},
+\textit{o3} and \textit{co} for the monitored stations.
+
+\subsection{Models}
+\textbf{Baselines.} Persistence ($\hat y_{i,t}=y_{i,t-1}$), a weekly seasonal naive forecast
+($y_{i,t-7}$) \cite{hyndman2021}, and a city-month climatology from the training years.
+\textbf{Regressors.} Two simpler models, ridge regression and a random forest
+\cite{pedregosa2011}, and three boosters: CatBoost \cite{prokhorenkova2018}, XGBoost
+\cite{chen2016xgboost} and LightGBM \cite{ke2017lightgbm}. Learning rate (0.03 to 0.05) and
+tree size (depth 6, or 31 leaves) were set beforehand. Only the number of rounds is
+tuned, by early stopping on the last 180 training days, before a refit on the full window.
+
+\textbf{ST-GNN.} Nodes are cities, with edge weights
+$A_{ij}=\exp(-(d_{ij}/\sigma)^2)$ ($\sigma$: median pairwise distance), zero diagonal and
+row normalization. For target day $t$, the input at node $i$ is a 14-day sequence
+$s=t-13,\dots,t$ of scaled $y_{i,s-1}$, an availability flag, standardized weather of day
+$s$ and cyclical calendar terms. A shared GRU maps it to $h_i$, and elevation and distance
+to the coast enter through a linear map. Latitude and longitude are excluded because they
+identify a node and cannot transfer to an unseen town. Weather and static inputs are
+clipped to the training range of the monitored stations.
+Two residual graph layers follow, each either a distance-weighted graph convolution
+\cite{kipf2017gcn}
+\begin{equation}
+h_i' = \mathrm{ReLU}\big(W_s h_i + W_n \textstyle\sum_j A_{ij} h_j\big)
+\end{equation}
+or a graph attention layer \cite{velickovic2018gat} whose logits are penalized by
+$\lambda d_{ij}^2/\sigma^2$. A two-layer head with a softplus output maps $[h_i';h_i]$ to a
+non-negative $y_{i,t}$. As in spatiotemporal kriging \cite{wu2021ignnk}, we hide the PM2.5
+inputs of a random 25\% of nodes during training but keep their targets in the loss. A
+held-out or unmonitored node is always masked, never enters the loss and is left out of
+the PM2.5 scaling statistics. We train with Adam on the mean squared error of observed
+targets, with early stopping on the last 180 training days.
+
+\subsection{Longitudinal adaptation and online conformal intervals (new)}
+For each test year $Y\in\{2023,2024,2025\}$ we compare three next-day strategies. The
+\emph{static} model is trained once on 2019 to 2022. \emph{Walk-forward} retrains on all
+observed days before $Y$. \emph{Adaptive} retrains on the same window but weights each day
+by $w_s=\exp(-\lambda\,a_s)$, where $a_s$ is the age of day $s$ in years at the end of
+$Y-1$. We pick $\lambda\in\{0,0.25,0.5,1,2\}$ by training on years up to $Y-2$ and
+validating on $Y-1$, so the choice never sees $Y$. The model family and feature set are
+fixed beforehand: the GBDT and feature set with the lowest observed RMSE on the 2022
+hold-out.
+
+For prediction intervals we use conformalized quantile regression (CQR)
+\cite{romano2019cqr}. Quantile models $\hat q_{0.1}, \hat q_{0.9}$ (LightGBM, pinball
+loss) are trained on data older than the last 180 days before $Y$. The conformity score
+of a calibration day is $E_s=\max\{\hat q_{0.1}(x_s)-y_s,\ y_s-\hat q_{0.9}(x_s)\}$, and
+the interval for day $t$ is
+\begin{equation}
+\begin{aligned}
+&\big[\hat q_{0.1}(x_t)-Q_t,\ \hat q_{0.9}(x_t)+Q_t\big],\\
+&Q_t=\mathrm{Quantile}_{\lceil (n+1)0.8\rceil/n}\{E_s: s\in\mathcal{W}_t\}.
+\end{aligned}
+\label{eq:cqr}
+\end{equation}
+Static and walk-forward use one fixed calibration window, the 180 days
+before the test period. The adaptive strategy instead uses a sliding window
+$\mathcal{W}_t$: the 180 days before $t$ whose true values are already known. This follows
+adaptive conformal inference under shift
+\cite{gibbs2021aci}.
+
+\subsection{Annual-issue forecasts and the 2026 outlook (new)}
+Phase 1 issued its 2023 forecast on 25 November 2022 by recursion. To score it fairly, we
+build a direct forecast issued on 31 December of $Y-1$ that uses nothing from $Y$. Its
+inputs are the cyclical calendar, geography, the mean PM2.5 of the same city around day
+$t-371$, the city's mean in $Y-1$, and a 15-day smoothed day-of-year climatology of the
+training years in place of ERA5 weather. Its CQR correction for year $Y$ comes from the
+out-of-sample annual-issue forecast of $Y-1$. The same model, trained on 2019 to 2025,
+gives the daily 2026 forecast with 80\% intervals. We also report a diagnostic version
+that uses the actual ERA5 weather, to separate weather uncertainty from model error.
+
+\subsection{Leakage-free AQI risk classification (new)}
+The label is $\mathrm{AQI}(y_{i,t+h})$, $h\in\{1,3\}$, with the six classes of the base
+paper (Good, Moderate, Unhealthy for Sensitive Groups (USG), Unhealthy, Very Unhealthy,
+Hazardous). The inputs are only what is known at the end of day $t$ (lags up to $t$,
+weather of $t$, IDW neighbours at $t$, geography), plus the calendar and climatological
+weather of day $t+h$. We also test a four-tier risk scale that merges Unhealthy, Very
+Unhealthy and Hazardous into one tier, and a binary alert for AQI above 100. Imbalance is
+handled inside the training split only: no weighting, balanced
+class weights, or SMOTE \cite{chawla2002smote,lemaitre2017} that raises each minority
+class to 25\% of the majority class.
