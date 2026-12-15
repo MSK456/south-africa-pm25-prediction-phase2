@@ -1,0 +1,28 @@
+\section{Limitations}
+\label{sec:limitations}
+
+\textbf{Data.} Twelve city medians are a thin basis for a national study, and a median can
+move just because a station joined or left, which WAQI does not announce. Cities with
+short records get wide intervals. We kept Pretoria's 2024 values in all headline numbers.
+Our screen was written after we had seen those errors, which makes it a diagnosis and not
+a test. Nothing was measured in the six towns, so a plausible estimate there may still be
+wrong.
+
+\textbf{Weather inputs.} In RQ1 and RQ2 the same-day features come from ERA5 reanalysis,
+which does not exist yet when a real forecast is made. F3lag shows the cost of doing
+without them; the annual forecasts use climatology. Boundary layer height is missing for the first half of
+2024. ERA5's 0.25 degree grid is also too coarse for the local inversions of individual
+valleys.
+
+\textbf{Design choices.} We chose the feature groups, the model families and the LOCO
+feature variant without coordinates on the 2019 to 2022 development data. The 2023 to
+2025 test years were used only once, for reporting. The recency weight is chosen on the
+year before each test year, which can be a poor guide when two years in a row differ. We
+did not tune the ST-GNN beyond the configuration in Section~\ref{sec:setup}. Its softplus
+output, input clipping and the removal of raw coordinates were added on development data
+after it produced negative estimates for unmonitored towns. All neural results use one
+seed.
+
+\textbf{Statistics.} The block bootstrap keeps cities of the same day together, but
+seven-day blocks do not capture seasonal dependence, so the intervals may be somewhat too
+narrow. We did not correct for multiple comparisons across feature sets and cities.

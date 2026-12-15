@@ -1,0 +1,15 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We set out to audit a published PM2.5 pipeline for South African cities and to extend it.
+With a causal evaluation on observed days, the base model's error is higher than first
+reported. ERA5 weather, boundary layer height and ventilation
+in particular, gives the largest improvement after short-term lags, and it also helps in
+cities the model has never seen. A graph neural network did not help with only twelve
+stations. Persistence remains difficult to beat on next-day AQI classes, yet a balanced
+alert model catches most unhealthy days. From 2023 to 2025 the model stayed accurate
+wherever the station data were sound. Recency-weighted retraining and online conformal
+intervals gave modest gains, and the worst failure we saw came from bad data at a single
+station. Natural next steps are an automatic station screen, real weather forecasts in
+place of reanalysis, and satellite aerosol data for the unmonitored towns. Code, tables
+and figures are released, and each number in the paper is read from them.
