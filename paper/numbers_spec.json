@@ -1,0 +1,1642 @@
+[
+ {
+  "macro": "NZArows",
+  "table": "data_status.csv",
+  "row": {},
+  "col": "za_rows_2019_2022",
+  "fmt": "{:,.0f}"
+ },
+ {
+  "macro": "NSpanRows",
+  "table": "dataset_totals.csv",
+  "row": {},
+  "col": "Span rows",
+  "fmt": "{:,.0f}"
+ },
+ {
+  "macro": "NObsRows",
+  "table": "dataset_totals.csv",
+  "row": {},
+  "col": "Observed rows",
+  "fmt": "{:,.0f}"
+ },
+ {
+  "macro": "NRowsTwentySix",
+  "table": "dataset_totals.csv",
+  "row": {},
+  "col": "Rows 2026",
+  "fmt": "{:,.0f}"
+ },
+ {
+  "macro": "NCitiesTwentySix",
+  "table": "dataset_totals.csv",
+  "row": {},
+  "col": "Cities 2026",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "LastDateTwentySix",
+  "table": "dataset_totals.csv",
+  "row": {},
+  "col": "Last date 2026"
+ },
+ {
+  "macro": "NCitiesTwentyFive",
+  "table": "table1_dataset_2019_2025_summary.csv",
+  "row": {
+   "Year": "2025"
+  },
+  "col": "Active cities",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "RuntimeMin",
+  "table": "runtime.csv",
+  "row": {
+   "Step": "Total"
+  },
+  "col": "Minutes",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "CovOThree",
+  "table": "co_pollutant_coverage.csv",
+  "row": {
+   "Pollutant": "o3"
+  },
+  "col": "Coverage of PM2.5 span rows %",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "CovCO",
+  "table": "co_pollutant_coverage.csv",
+  "row": {
+   "Pollutant": "co"
+  },
+  "col": "Coverage of PM2.5 span rows %",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "PtaLowMean",
+  "table": "table1c_data_quality.csv",
+  "row": {
+   "City": "Pretoria"
+  },
+  "col": "Low-season mean",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "PtaDevMean",
+  "table": "table1c_data_quality.csv",
+  "row": {
+   "City": "Pretoria"
+  },
+  "col": "Dev low-season mean",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "PtaRatio",
+  "table": "table1c_data_quality.csv",
+  "row": {
+   "City": "Pretoria"
+  },
+  "col": "Ratio",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "PtaStuck",
+  "table": "table1c_data_quality.csv",
+  "row": {
+   "City": "Pretoria"
+  },
+  "col": "Stuck run (days, value)"
+ },
+ {
+  "macro": "PtaReadings",
+  "table": "table1c_data_quality.csv",
+  "row": {
+   "City": "Pretoria"
+  },
+  "col": "Median readings/day",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "ElRatio",
+  "table": "table1c_data_quality.csv",
+  "row": {
+   "City": "East London"
+  },
+  "col": "Ratio",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "ElReadings",
+  "table": "table1c_data_quality.csv",
+  "row": {
+   "City": "East London"
+  },
+  "col": "Median readings/day",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "AuditFrozen",
+  "table": "table2_phase1_vs_causal_audit.csv",
+  "row": {
+   "Variant": "Phase 1 frozen result (reported)"
+  },
+  "col": "RMSE (all rows)",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AuditReplicaAll",
+  "table": "table2_phase1_vs_causal_audit.csv",
+  "row": {
+   "Variant": "(a) Phase 1 replica: mean impute + test early stopping",
+   "Model": "CatBoost"
+  },
+  "col": "RMSE (all rows)",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AuditReplicaObs",
+  "table": "table2_phase1_vs_causal_audit.csv",
+  "row": {
+   "Variant": "(a) Phase 1 replica: mean impute + test early stopping",
+   "Model": "CatBoost"
+  },
+  "col": "RMSE (observed)",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AuditInnerObs",
+  "table": "table2_phase1_vs_causal_audit.csv",
+  "row": {
+   "Variant": "(b) + inner-validation early stopping",
+   "Model": "CatBoost"
+  },
+  "col": "RMSE (observed)",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AuditCausalObs",
+  "table": "table2_phase1_vs_causal_audit.csv",
+  "row": {
+   "Variant": "(c) + causal imputation (raw target)",
+   "Model": "CatBoost"
+  },
+  "col": "RMSE (observed)",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AuditWinsObs",
+  "table": "table2_phase1_vs_causal_audit.csv",
+  "row": {
+   "Variant": "(d) + winsorized target (>500 clipped)",
+   "Model": "CatBoost"
+  },
+  "col": "RMSE (observed)",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ImputedTwentyTwo",
+  "expr": "100*(1-b/a)",
+  "fmt": "{:.0f}",
+  "a": {
+   "table": "table2_phase1_vs_causal_audit.csv",
+   "row": {
+    "Variant": "(a) Phase 1 replica: mean impute + test early stopping",
+    "Model": "CatBoost"
+   },
+   "col": "N all"
+  },
+  "b": {
+   "table": "table2_phase1_vs_causal_audit.csv",
+   "row": {
+    "Variant": "(a) Phase 1 replica: mean impute + test early stopping",
+    "Model": "CatBoost"
+   },
+   "col": "N observed"
+  }
+ },
+ {
+  "macro": "AuditObsGap",
+  "expr": "b-a",
+  "fmt": "{:.2f}",
+  "a": {
+   "table": "table2_phase1_vs_causal_audit.csv",
+   "row": {
+    "Variant": "(a) Phase 1 replica: mean impute + test early stopping",
+    "Model": "CatBoost"
+   },
+   "col": "RMSE (all rows)"
+  },
+  "b": {
+   "table": "table2_phase1_vs_causal_audit.csv",
+   "row": {
+    "Variant": "(a) Phase 1 replica: mean impute + test early stopping",
+    "Model": "CatBoost"
+   },
+   "col": "RMSE (observed)"
+  }
+ },
+ {
+  "macro": "AuditESGap",
+  "expr": "b-a",
+  "fmt": "{:.2f}",
+  "a": {
+   "table": "table2_phase1_vs_causal_audit.csv",
+   "row": {
+    "Variant": "(a) Phase 1 replica: mean impute + test early stopping",
+    "Model": "CatBoost"
+   },
+   "col": "RMSE (observed)"
+  },
+  "b": {
+   "table": "table2_phase1_vs_causal_audit.csv",
+   "row": {
+    "Variant": "(b) + inner-validation early stopping",
+    "Model": "CatBoost"
+   },
+   "col": "RMSE (observed)"
+  }
+ },
+ {
+  "macro": "RmsePersist",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "Persistence"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "RmseClim",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "Climatology"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "RmseRidge",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "Ridge"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "RmseRF",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "RF"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "RmseLGBM",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "LightGBM"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "RmseGCN",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "ST-GNN (GCN)"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "RmseGAT",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "ST-GNN (GAT)"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "CILGBM",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "LightGBM"
+  },
+  "col": "95% CI"
+ },
+ {
+  "macro": "PCB",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "CatBoost"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "PXGB",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "XGBoost"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "PGCN",
+  "table": "table3_temporal_and_ablation.csv",
+  "row": {
+   "Model": "ST-GNN (GCN)"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "SkillPersist",
+  "expr": "100*(1-a/b)",
+  "fmt": "{:.0f}",
+  "a": {
+   "table": "table3_temporal_and_ablation.csv",
+   "row": {
+    "Model": "LightGBM"
+   },
+   "col": "RMSE"
+  },
+  "b": {
+   "table": "table3_temporal_and_ablation.csv",
+   "row": {
+    "Model": "Persistence"
+   },
+   "col": "RMSE"
+  }
+ },
+ {
+  "macro": "AblLgbFOne",
+  "table": "table3b_feature_ablation.csv",
+  "row": {
+   "Model": "LightGBM",
+   "Features": "F1"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AblLgbFThree",
+  "table": "table3b_feature_ablation.csv",
+  "row": {
+   "Model": "LightGBM",
+   "Features": "F1+F2+F3"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AblLgbCIThree",
+  "table": "table3b_feature_ablation.csv",
+  "row": {
+   "Model": "LightGBM",
+   "Features": "F1+F2+F3"
+  },
+  "col": "CI of d"
+ },
+ {
+  "macro": "AblLgbCILag",
+  "table": "table3b_feature_ablation.csv",
+  "row": {
+   "Model": "LightGBM",
+   "Features": "F1+F2+F3lag"
+  },
+  "col": "CI of d"
+ },
+ {
+  "macro": "AblLgbPFour",
+  "table": "table3b_feature_ablation.csv",
+  "row": {
+   "Model": "LightGBM",
+   "Features": "F1+F2+F3+F4"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "AblCbPFive",
+  "table": "table3b_feature_ablation.csv",
+  "row": {
+   "Model": "CatBoost",
+   "Features": "F1+F2+F3+F4+F5"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "AblXgbPFive",
+  "table": "table3b_feature_ablation.csv",
+  "row": {
+   "Model": "XGBoost",
+   "Features": "F1+F2+F3+F4+F5"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "AblXgbDFive",
+  "table": "table3b_feature_ablation.csv",
+  "row": {
+   "Model": "XGBoost",
+   "Features": "F1+F2+F3+F4+F5"
+  },
+  "col": "dRMSE vs previous",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AblLgbDTwo",
+  "expr": "abs(a)",
+  "fmt": "{:.2f}",
+  "a": {
+   "table": "table3b_feature_ablation.csv",
+   "row": {
+    "Model": "LightGBM",
+    "Features": "F1+F2"
+   },
+   "col": "dRMSE vs previous"
+  }
+ },
+ {
+  "macro": "AblLgbDWeather",
+  "expr": "a-b",
+  "fmt": "{:.2f}",
+  "a": {
+   "table": "table3b_feature_ablation.csv",
+   "row": {
+    "Model": "LightGBM",
+    "Features": "F1+F2"
+   },
+   "col": "RMSE"
+  },
+  "b": {
+   "table": "table3b_feature_ablation.csv",
+   "row": {
+    "Model": "LightGBM",
+    "Features": "F1+F2+F3"
+   },
+   "col": "RMSE"
+  }
+ },
+ {
+  "macro": "AblLgbDLag",
+  "expr": "abs(a)",
+  "fmt": "{:.2f}",
+  "a": {
+   "table": "table3b_feature_ablation.csv",
+   "row": {
+    "Model": "LightGBM",
+    "Features": "F1+F2+F3lag"
+   },
+   "col": "dRMSE vs previous"
+  }
+ },
+ {
+  "macro": "AblLgbDThree",
+  "expr": "abs(a)",
+  "fmt": "{:.2f}",
+  "a": {
+   "table": "table3b_feature_ablation.csv",
+   "row": {
+    "Model": "LightGBM",
+    "Features": "F1+F2+F3"
+   },
+   "col": "dRMSE vs previous"
+  }
+ },
+ {
+  "macro": "AblLagShare",
+  "expr": "100*abs(a)/(b-c)",
+  "fmt": "{:.0f}",
+  "a": {
+   "table": "table3b_feature_ablation.csv",
+   "row": {
+    "Model": "LightGBM",
+    "Features": "F1+F2+F3lag"
+   },
+   "col": "dRMSE vs previous"
+  },
+  "b": {
+   "table": "table3b_feature_ablation.csv",
+   "row": {
+    "Model": "LightGBM",
+    "Features": "F1+F2"
+   },
+   "col": "RMSE"
+  },
+  "c": {
+   "table": "table3b_feature_ablation.csv",
+   "row": {
+    "Model": "LightGBM",
+    "Features": "F1+F2+F3"
+   },
+   "col": "RMSE"
+  }
+ },
+ {
+  "macro": "LocoPOneAvg",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Average"
+  },
+  "col": "Phase 1 (frozen, all rows)",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoCoordsAvg",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Average"
+  },
+  "col": "Coords CB",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoFThreeAvg",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Average"
+  },
+  "col": "F3 CB",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoNoXYAvg",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Average"
+  },
+  "col": "F3+F4 noXY CB",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoGnnAvg",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Average"
+  },
+  "col": "ST-GNN",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoVerCoords",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Vereeniging"
+  },
+  "col": "Coords CB",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoVerFThree",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Vereeniging"
+  },
+  "col": "F3 CB",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoKlkCoords",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Klerksdorp"
+  },
+  "col": "Coords CB",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoKlkFFour",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Klerksdorp"
+  },
+  "col": "F3+F4 CB",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoWorGnn",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Worcester"
+  },
+  "col": "ST-GNN",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoWorFFour",
+  "table": "table4_loco_and_unmonitored.csv",
+  "row": {
+   "City": "Worcester"
+  },
+  "col": "F3+F4 CB",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoPooledF",
+  "table": "table4c_loco_significance.csv",
+  "row": {
+   "Comparison": "LOCO pooled: F3+F4 CB vs Coords CB"
+  },
+  "col": "RMSE a",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoPooledC",
+  "table": "table4c_loco_significance.csv",
+  "row": {
+   "Comparison": "LOCO pooled: F3+F4 CB vs Coords CB"
+  },
+  "col": "RMSE b",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LocoPooledCI",
+  "table": "table4c_loco_significance.csv",
+  "row": {
+   "Comparison": "LOCO pooled: F3+F4 CB vs Coords CB"
+  },
+  "col": "95% CI"
+ },
+ {
+  "macro": "LocoPooledP",
+  "table": "table4c_loco_significance.csv",
+  "row": {
+   "Comparison": "LOCO pooled: F3+F4 CB vs Coords CB"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "GnnPooled",
+  "table": "table4c_loco_significance.csv",
+  "row": {
+   "Comparison": "LOCO pooled: ST-GNN vs F3+F4 CB"
+  },
+  "col": "RMSE a",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "GnnPooledD",
+  "table": "table4c_loco_significance.csv",
+  "row": {
+   "Comparison": "LOCO pooled: ST-GNN vs F3+F4 CB"
+  },
+  "col": "dRMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "GnnPooledCI",
+  "table": "table4c_loco_significance.csv",
+  "row": {
+   "Comparison": "LOCO pooled: ST-GNN vs F3+F4 CB"
+  },
+  "col": "95% CI"
+ },
+ {
+  "macro": "UnmonPOne",
+  "table": "table4b_unmonitored_2022.csv",
+  "row": {
+   "City": "Kimberley"
+  },
+  "col": "Phase 1",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "UnmonPOneMah",
+  "table": "table4b_unmonitored_2022.csv",
+  "row": {
+   "City": "Mahikeng"
+  },
+  "col": "Phase 1",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "UnmonKur",
+  "table": "table4b_unmonitored_2022.csv",
+  "row": {
+   "City": "Kuruman"
+  },
+  "col": "F3+F4 CB",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "UnmonLeb",
+  "table": "table4b_unmonitored_2022.csv",
+  "row": {
+   "City": "Lebowakgomo"
+  },
+  "col": "F3+F4 CB",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "UnmonSDMah",
+  "table": "table4b_unmonitored_2022.csv",
+  "row": {
+   "City": "Mahikeng"
+  },
+  "col": "F3+F4 CB daily SD",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "UnmonSDLeb",
+  "table": "table4b_unmonitored_2022.csv",
+  "row": {
+   "City": "Lebowakgomo"
+  },
+  "col": "F3+F4 CB daily SD",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "UnmonGnnUpi",
+  "table": "table4b_unmonitored_2022.csv",
+  "row": {
+   "City": "Upington"
+  },
+  "col": "ST-GNN",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "UnmonGnnKur",
+  "table": "table4b_unmonitored_2022.csv",
+  "row": {
+   "City": "Kuruman"
+  },
+  "col": "ST-GNN",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "LongStaticTwentyThree",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2023",
+   "Strategy": "Static",
+   "Task": "next day"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "LongStaticTwentyFour",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2024",
+   "Strategy": "Static",
+   "Task": "next day"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "PicpStaticTwentyFour",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2024",
+   "Strategy": "Static",
+   "Task": "next day"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "PicpAdaptTwentyFour",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2024",
+   "Strategy": "Adaptive",
+   "Task": "next day"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "LongStaticTwentyFive",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2025",
+   "Strategy": "Static",
+   "Task": "next day"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "PicpStaticTwentyFive",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2025",
+   "Strategy": "Static",
+   "Task": "next day"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "LongWFTwentyFive",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2025",
+   "Strategy": "Walk-forward",
+   "Task": "next day"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "PicpWFTwentyFive",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2025",
+   "Strategy": "Walk-forward",
+   "Task": "next day"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "LongAdaptTwentyFive",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2025",
+   "Strategy": "Adaptive",
+   "Task": "next day"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "PicpAdaptTwentyFive",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2025",
+   "Strategy": "Adaptive",
+   "Task": "next day"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "MpiwAdaptTwentyFour",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2024",
+   "Strategy": "Adaptive",
+   "Task": "next day"
+  },
+  "col": "MPIW",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "MpiwStaticTwentyFour",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2024",
+   "Strategy": "Static",
+   "Task": "next day"
+  },
+  "col": "MPIW",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "AnnualPOne",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2023",
+   "Strategy": "Phase 1 recursive forecast",
+   "Task": "annual issue"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AnnualTwentyThree",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2023",
+   "Strategy": "Annual-issue (climatological weather)",
+   "Task": "annual issue"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AnnualActTwentyThree",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2023",
+   "Strategy": "Annual-issue (actual ERA5 weather, diagnostic)",
+   "Task": "annual issue"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AnnualTwentySix",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2026 (ex post)",
+   "Strategy": "Annual-issue (climatological weather)",
+   "Task": "annual issue"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AnnualPicpTwentyThree",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2023",
+   "Strategy": "Annual-issue (climatological weather)",
+   "Task": "annual issue"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "AnnualPicpTwentyFour",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2024",
+   "Strategy": "Annual-issue (climatological weather)",
+   "Task": "annual issue"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "AnnualPicpTwentyFive",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2025",
+   "Strategy": "Annual-issue (climatological weather)",
+   "Task": "annual issue"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "AnnualPicpTwentySix",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2026 (ex post)",
+   "Strategy": "Annual-issue (climatological weather)",
+   "Task": "annual issue"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "AnnualNTwentySix",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2026 (ex post)",
+   "Strategy": "Annual-issue (climatological weather)",
+   "Task": "annual issue"
+  },
+  "col": "N",
+  "fmt": "{:,.0f}"
+ },
+ {
+  "macro": "AnnualCitiesTwentySix",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2026 (ex post)",
+   "Strategy": "Annual-issue (climatological weather)",
+   "Task": "annual issue"
+  },
+  "col": "Cities",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "AnnualBiasTwentySix",
+  "table": "table5_longitudinal_2023_2025_and_2026.csv",
+  "row": {
+   "Year": "2026 (ex post)",
+   "Strategy": "Annual-issue (climatological weather)",
+   "Task": "annual issue"
+  },
+  "col": "Bias",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "DAdaptStatic",
+  "expr": "abs(a)",
+  "fmt": "{:.2f}",
+  "a": {
+   "table": "table5d_longitudinal_significance.csv",
+   "row": {
+    "Comparison": "Adaptive vs Static (2023-2025 pooled)"
+   },
+   "col": "dRMSE"
+  }
+ },
+ {
+  "macro": "CIAdaptStatic",
+  "table": "table5d_longitudinal_significance.csv",
+  "row": {
+   "Comparison": "Adaptive vs Static (2023-2025 pooled)"
+  },
+  "col": "95% CI"
+ },
+ {
+  "macro": "PAdaptStatic",
+  "table": "table5d_longitudinal_significance.csv",
+  "row": {
+   "Comparison": "Adaptive vs Static (2023-2025 pooled)"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "CIWFStatic",
+  "table": "table5d_longitudinal_significance.csv",
+  "row": {
+   "Comparison": "Walk-forward vs Static (2023-2025 pooled)"
+  },
+  "col": "95% CI"
+ },
+ {
+  "macro": "PWFStatic",
+  "table": "table5d_longitudinal_significance.csv",
+  "row": {
+   "Comparison": "Walk-forward vs Static (2023-2025 pooled)"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "DAdaptWF",
+  "expr": "abs(a)",
+  "fmt": "{:.2f}",
+  "a": {
+   "table": "table5d_longitudinal_significance.csv",
+   "row": {
+    "Comparison": "Adaptive vs Walk-forward (2023-2025 pooled)"
+   },
+   "col": "dRMSE"
+  }
+ },
+ {
+  "macro": "PAdaptWF",
+  "table": "table5d_longitudinal_significance.csv",
+  "row": {
+   "Comparison": "Adaptive vs Walk-forward (2023-2025 pooled)"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "DAnnualPOne",
+  "expr": "abs(a)",
+  "fmt": "{:.2f}",
+  "a": {
+   "table": "table5d_longitudinal_significance.csv",
+   "row": {
+    "Comparison": "2023 annual-issue vs Phase 1 recursive"
+   },
+   "col": "dRMSE"
+  }
+ },
+ {
+  "macro": "CIAnnualPOne",
+  "table": "table5d_longitudinal_significance.csv",
+  "row": {
+   "Comparison": "2023 annual-issue vs Phase 1 recursive"
+  },
+  "col": "95% CI"
+ },
+ {
+  "macro": "PAnnualPOne",
+  "table": "table5d_longitudinal_significance.csv",
+  "row": {
+   "Comparison": "2023 annual-issue vs Phase 1 recursive"
+  },
+  "col": "p (Wilcoxon)",
+  "p": true
+ },
+ {
+  "macro": "PtaStaticTwentyFour",
+  "table": "table5e_longitudinal_by_city.csv",
+  "row": {
+   "Year": "2024",
+   "City": "Pretoria"
+  },
+  "col": "Static",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "PtaStaticTwentyFive",
+  "table": "table5e_longitudinal_by_city.csv",
+  "row": {
+   "Year": "2025",
+   "City": "Pretoria"
+  },
+  "col": "Static",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "PtaAdaptTwentyFive",
+  "table": "table5e_longitudinal_by_city.csv",
+  "row": {
+   "Year": "2025",
+   "City": "Pretoria"
+  },
+  "col": "Adaptive",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "ExStaticTwentyFour",
+  "table": "table5e_longitudinal_by_city.csv",
+  "row": {
+   "Year": "2024",
+   "City": "All except East London and Pretoria"
+  },
+  "col": "Static",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ExAdaptTwentyFour",
+  "table": "table5e_longitudinal_by_city.csv",
+  "row": {
+   "Year": "2024",
+   "City": "All except East London and Pretoria"
+  },
+  "col": "Adaptive",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ExStaticTwentyFive",
+  "table": "table5e_longitudinal_by_city.csv",
+  "row": {
+   "Year": "2025",
+   "City": "All except East London and Pretoria"
+  },
+  "col": "Static",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ExAdaptTwentyFive",
+  "table": "table5e_longitudinal_by_city.csv",
+  "row": {
+   "Year": "2025",
+   "City": "All except East London and Pretoria"
+  },
+  "col": "Adaptive",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "JnbStaticTwentyFive",
+  "table": "table5e_longitudinal_by_city.csv",
+  "row": {
+   "Year": "2025",
+   "City": "Johannesburg"
+  },
+  "col": "Static",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "JnbAdaptTwentyFive",
+  "table": "table5e_longitudinal_by_city.csv",
+  "row": {
+   "Year": "2025",
+   "City": "Johannesburg"
+  },
+  "col": "Adaptive",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "LamTwentyThree",
+  "table": "adaptive_lambda_selection.csv",
+  "row": {
+   "test_year": "2023"
+  },
+  "col": "chosen_lambda",
+  "fmt": "{:g}"
+ },
+ {
+  "macro": "KSTwentyThree",
+  "table": "table5b_drift_all_cities.csv",
+  "row": {
+   "Year": "2023"
+  },
+  "col": "KS",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "PtaFcstMean",
+  "table": "table5c_forecast_2026_by_city.csv",
+  "row": {
+   "City": "Pretoria"
+  },
+  "col": "Mean forecast",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "PtaObsTwentyFive",
+  "table": "table5c_forecast_2026_by_city.csv",
+  "row": {
+   "City": "Pretoria"
+  },
+  "col": "2025 observed mean",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "HRmseOne",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "1"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "HPersOne",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "1"
+  },
+  "col": "Pers. RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "HSkillOne",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "1"
+  },
+  "col": "Skill %",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "HRmseThree",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "3"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "HPersThree",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "3"
+  },
+  "col": "Pers. RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "HPicpThree",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "3"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "HSkillSeven",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "7"
+  },
+  "col": "Skill %",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "HPicpSeven",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "7"
+  },
+  "col": "PICP %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "HRmseThirty",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "30"
+  },
+  "col": "RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "HPersThirty",
+  "table": "table6_multihorizon_conformal.csv",
+  "row": {
+   "h (days)": "30"
+  },
+  "col": "Pers. RMSE",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ClsPersFOne",
+  "table": "table7_leakfree_aqi_classification.csv",
+  "row": {
+   "Model": "Persistence",
+   "Horizon": "t+1"
+  },
+  "col": "F1 Unw",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ClsPersFThree",
+  "table": "table7_leakfree_aqi_classification.csv",
+  "row": {
+   "Model": "Persistence",
+   "Horizon": "t+3"
+  },
+  "col": "F1 Unw",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ClsSvmBal",
+  "table": "table7_leakfree_aqi_classification.csv",
+  "row": {
+   "Model": "SVM",
+   "Horizon": "t+1"
+  },
+  "col": "F1 Bal",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ClsLgbBal",
+  "table": "table7_leakfree_aqi_classification.csv",
+  "row": {
+   "Model": "LightGBM",
+   "Horizon": "t+1"
+  },
+  "col": "F1 Bal",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ClsLrBalThree",
+  "table": "table7_leakfree_aqi_classification.csv",
+  "row": {
+   "Model": "LogReg",
+   "Horizon": "t+3"
+  },
+  "col": "F1 Bal",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ClsLrRecall",
+  "table": "table7_leakfree_aqi_classification.csv",
+  "row": {
+   "Model": "LogReg",
+   "Horizon": "t+1"
+  },
+  "col": "Rec>100 Bal",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "ClsPersRecall",
+  "table": "table7_leakfree_aqi_classification.csv",
+  "row": {
+   "Model": "Persistence",
+   "Horizon": "t+1"
+  },
+  "col": "Rec>100 Bal",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "AlertLrBalAcc",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "LogReg"
+  },
+  "col": "Balanced Acc",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "AlertPersBalAcc",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "Persistence"
+  },
+  "col": "Balanced Acc",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "AlertLrAuc",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "LogReg"
+  },
+  "col": "ROC-AUC",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AlertLrPrAuc",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "LogReg"
+  },
+  "col": "PR-AUC",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AlertPersPrAuc",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "Persistence"
+  },
+  "col": "PR-AUC",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AlertLrPrec",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "LogReg"
+  },
+  "col": "Event precision (>100)",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "AlertPersPrec",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "Persistence"
+  },
+  "col": "Event precision (>100)",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "AlertLrFOne",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "LogReg"
+  },
+  "col": "Macro F1",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AlertPersFOne",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "Persistence"
+  },
+  "col": "Macro F1",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "AlertLrRecall",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "LogReg"
+  },
+  "col": "Event recall (>100)",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "AlertPersRecall",
+  "table": "table7b_risk_tiers_and_alert.csv",
+  "row": {
+   "Split": "Train<=2022 / Test 2023-2025",
+   "Horizon": "t+1",
+   "Scheme": "Alert",
+   "Model": "Persistence"
+  },
+  "col": "Event recall (>100)",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "DevCbSmote",
+  "table": "table7c_aqi6_second_split.csv",
+  "row": {
+   "Split": "Train<=2021 / Test 2022",
+   "Horizon": "t+1",
+   "Model": "CatBoost",
+   "Imbalance": "SMOTE"
+  },
+  "col": "Macro F1",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "DevPers",
+  "table": "table7c_aqi6_second_split.csv",
+  "row": {
+   "Split": "Train<=2021 / Test 2022",
+   "Horizon": "t+1",
+   "Model": "Persistence",
+   "Imbalance": "-"
+  },
+  "col": "Macro F1",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ShapFTwo",
+  "table": "table9_shap_group_share.csv",
+  "row": {
+   "group": "F2 short-term PM"
+  },
+  "col": "mean_abs_shap",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "ShapFThree",
+  "table": "table9_shap_group_share.csv",
+  "row": {
+   "group": "F3 meteorology"
+  },
+  "col": "mean_abs_shap",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "ShapFOne",
+  "table": "table9_shap_group_share.csv",
+  "row": {
+   "group": "F1 calendar/annual"
+  },
+  "col": "mean_abs_shap",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "ShapVIHv",
+  "table": "shap_importance.csv",
+  "row": {
+   "feature": "ventilation_index_lag1"
+  },
+  "col": "mean_abs_shap_Highveld",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "ShapVICo",
+  "table": "shap_importance.csv",
+  "row": {
+   "feature": "ventilation_index_lag1"
+  },
+  "col": "mean_abs_shap_Coastal",
+  "fmt": "{:.2f}"
+ },
+ {
+  "macro": "RegShare",
+  "table": "table8_error_regimes_2022.csv",
+  "row": {
+   "Regime": ">150"
+  },
+  "col": "Share %",
+  "fmt": "{:.1f}"
+ },
+ {
+  "macro": "RegSSE",
+  "table": "table8_error_regimes_2022.csv",
+  "row": {
+   "Regime": ">150"
+  },
+  "col": "Share of SSE %",
+  "fmt": "{:.0f}"
+ },
+ {
+  "macro": "RegBias",
+  "table": "table8_error_regimes_2022.csv",
+  "row": {
+   "Regime": ">150"
+  },
+  "col": "Bias",
+  "fmt": "{:.0f}"
+ }
+]
