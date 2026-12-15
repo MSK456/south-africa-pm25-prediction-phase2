@@ -1,0 +1,254 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Leakage audit of the base protocol}
+Run as in Phase 1, base CatBoost gives the same 2022 RMSE, \AuditReplicaAll{}
+(Table~\ref{tab:audit}, all rows). But \ImputedTwentyTwo\% of those rows hold a city mean,
+and on the observed rest the same predictions score \AuditReplicaObs{}, \AuditObsGap{}
+higher. Early stopping on an inner window instead of the test year costs another
+\AuditESGap{} (\AuditInnerObs{}), although this variant also trains on 180 fewer days.
+After causal imputation (\AuditCausalObs{}) and winsorizing the target at 500
+(\AuditWinsObs{}), we reach an honest reference for the base feature set.
+
+\begin{table*}[!t]
+\centering
+\caption{Leakage audit on the 2022 test year (train 2019 to 2021). Each line adds one
+change to the line above it. ``All rows'' includes imputed city-days, as in Phase 1.}
+\label{tab:audit}
+\scriptsize
+\input{tables/table2_phase1_vs_causal_audit.tex}
+\end{table*}
+
+\subsection{RQ1: causal and meteorological enrichment}
+Table~\ref{tab:temporal} compares all models on observed 2022 days. LightGBM
+(F1 to F4) is lowest at \RmseLGBM{} (95\% CI $\CILGBM$); its differences from CatBoost
+($p$\PCB{}) and XGBoost ($p$\PXGB{}) are not significant. LightGBM beats persistence
+(\RmsePersist{}) by \SkillPersist\% and the city-month climatology (\RmseClim{}) by a
+wider margin. Ridge (\RmseRidge{}) and the random forest (\RmseRF{}) fall behind the
+boosters. The ST-GNN reaches \RmseGCN{} with graph convolution and \RmseGAT{} with
+attention, both worse than LightGBM (GCN: $p$\PGCN{}).
+
+\begin{table*}[!t]
+\centering
+\caption{Next-day RMSE on observed 2022 days (train 2019 to 2021). CI: 95\% block
+bootstrap; dRMSE and $p$ (Wilcoxon) are relative to the best model.}
+\label{tab:temporal}
+\scriptsize
+\input{tables/table3_temporal_and_ablation.tex}
+\end{table*}
+
+In the cumulative ablation (Fig.~\ref{fig:ablation}),
+LightGBM goes from \AblLgbFOne{} with F1 to \AblLgbFThree{} with F1 to F3. Short-term lags
+remove \AblLgbDTwo{}, lagged weather \AblLgbDLag{} (CI $\AblLgbCILag$), and same-day
+weather another \AblLgbDThree{} ($\AblLgbCIThree$). Of the \AblLgbDWeather{} that weather
+contributes, \AblLagShare\% is available without a weather forecast. F4 brings no
+significant change ($p$\AblLgbPFour{}). The co-pollutants in F5 cover only \CovOThree\%
+(ozone) and \CovCO\% (CO) of the city-days. They do not help CatBoost ($p$\AblCbPFive{})
+and make XGBoost worse by \AblXgbDFive{} ($p$\AblXgbPFive{}). For RQ4 we therefore lock
+LightGBM with F1 to F3.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=6.09in]{figures/fig3_ablation_feature_groups.png}
+\caption{Cumulative feature ablation on observed 2022 days, with 95\% block-bootstrap
+intervals. ``Lags only'' uses the weather of day $t-1$; ``with same day'' adds day $t$.}
+\label{fig:ablation}
+\end{figure*}
+
+The weather drivers differ by region (Fig.~\ref{fig:drift}a). On the Highveld, PM2.5
+falls as temperature, humidity and precipitation rise. At the coast it falls mainly as
+boundary layer height and ventilation rise. The error that remains sits in pollution
+episodes: days above 150 are \RegShare\% of observed 2022 days but carry \RegSSE\% of the
+squared error, with a mean bias of $\RegBias$.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=6.94in]{figures/fig2_meteorology_and_drift.png}
+\caption{(a) Spearman correlation of daily ERA5 drivers with PM2.5 by region, observed
+days 2019 to 2025. (b) Observed daily PM2.5 per year (winsorized at 500); boxes span the
+quartiles, whiskers follow the Tukey rule, outliers are not drawn.}
+\label{fig:drift}
+\end{figure*}
+
+\subsection{RQ2: spatial generalization}
+Averaged over the twelve folds (Table~\ref{tab:loco}), RMSE is \LocoCoordsAvg{} with Phase
+1's coordinate features, \LocoFThreeAvg{} with weather and \LocoNoXYAvg{} with F3+F4 minus
+coordinates. Phase 1 published \LocoPOneAvg{}, but with imputed rows included. Pooled over all held-out days, F3+F4 lowers
+RMSE from \LocoPooledC{} to \LocoPooledF{} (CI of the difference $\LocoPooledCI$,
+$p$\LocoPooledP{}). Not every city gains (Fig.~\ref{fig:loco}a):
+Vereeniging improves from \LocoVerCoords{} to \LocoVerFThree{}, but Klerksdorp gets worse,
+from \LocoKlkCoords{} to \LocoKlkFFour{}. The ST-GNN averages \LocoGnnAvg{} and, pooled,
+is \GnnPooledD{} worse than F3+F4 CatBoost (CI $\GnnPooledCI$). It is the best model only
+for Worcester (\LocoWorGnn{} against \LocoWorFFour{}).
+
+\begin{table*}[!t]
+\centering
+\caption{Leave-one-city-out RMSE, 2019 to 2022, on observed days (Phase 1 column: all
+rows, as published). CB: CatBoost; LGBM: LightGBM; noXY: F3+F4 without latitude and
+longitude.}
+\label{tab:loco}
+\scriptsize
+\input{tables/table4_loco_and_unmonitored.tex}
+\end{table*}
+
+For the six unmonitored towns (Fig.~\ref{fig:loco}b), Phase 1 predicted \UnmonPOne{} for
+four towns and \UnmonPOneMah{} for Mahikeng. The F3+F4 CatBoost estimates now differ from
+town to town, from \UnmonKur{} (Kuruman) to \UnmonLeb{} (Lebowakgomo), and they change from
+day to day with a standard deviation between \UnmonSDMah{} and \UnmonSDLeb{}. The ST-GNN
+spreads them further, from \UnmonGnnUpi{} (Upington) to \UnmonGnnKur{} (Kuruman). With no
+station in these towns, none of the estimates can be checked.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=6.95in]{figures/fig4_loco_and_unmonitored.png}
+\caption{(a) Leave-one-city-out RMSE on observed days for Phase 1 features under the
+Phase 2 protocol, F3+F4 CatBoost and the ST-GNN. (b) Mean 2022 estimate for the
+unmonitored towns.}
+\label{fig:loco}
+\end{figure*}
+
+\subsection{RQ3: leakage-free AQI risk}
+Once the class of day $t+1$ has to be predicted from day $t$, the near-perfect accuracy of
+the base paper disappears (Table~\ref{tab:cls}). On 2023 to 2025, persistence reaches a
+six-class macro-F1 of \ClsPersFOne{}. The best learned model, a class-balanced SVM,
+reaches \ClsSvmBal{}, and LightGBM \ClsLgbBal{}. LightGBM folds the rare Very Unhealthy and
+Hazardous days into Moderate (Fig.~\ref{fig:cls}), while persistence keeps some of them.
+Class weights and SMOTE raise macro-F1 for most models and the recall of days
+above AQI 100 (balanced logistic regression \ClsLrRecall\%, persistence
+\ClsPersRecall\%). Three days ahead, persistence loses much
+of its edge (\ClsLrBalThree{} against \ClsPersFThree{}). The ranking changes
+with the test period: on 2022, CatBoost with SMOTE (\DevCbSmote{}) beats persistence
+(\DevPers{}).
+
+\begin{table}[!t]
+\centering
+\caption{Six-class AQI macro-F1 (train to 2022, test 2023 to 2025) for unweighted,
+class-balanced and SMOTE training; balanced accuracy and recall of AQI above 100 (\%) for
+the balanced variant. Persistence has no imbalance variant.}
+\label{tab:cls}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/table7_leakfree_aqi_classification.tex}
+\end{table}
+
+Used as a binary alert (AQI above 100 on day $t+1$), balanced logistic regression has a
+balanced accuracy of \AlertLrBalAcc\%, against \AlertPersBalAcc\% for persistence. It
+catches \AlertLrRecall\% of alert days against \AlertPersRecall\%, with a precision of
+\AlertLrPrec\% against \AlertPersPrec\%. Its ROC-AUC is \AlertLrAuc{} and its PR-AUC
+\AlertLrPrAuc{} (persistence: \AlertPersPrAuc{}). The macro-F1 of the two is about the
+same (\AlertLrFOne{} and \AlertPersFOne{}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=6.09in]{figures/fig7_leakfree_classification_cm.png}
+\caption{Row-normalized confusion matrices (\%) of next-day AQI classes, 2023 to 2025,
+for persistence and LightGBM with three imbalance strategies. G: Good, M: Moderate, USG:
+Unhealthy for Sensitive Groups, U: Unhealthy, VU: Very Unhealthy, H: Hazardous.}
+\label{fig:cls}
+\end{figure*}
+
+\subsection{RQ4: longitudinal adaptation, 2023 to 2025}
+After 2022 the pooled distribution moves only a little (Fig.~\ref{fig:drift}b; KS
+statistic \KSTwentyThree{} in 2023), but the set of reporting stations changes: only
+\NCitiesTwentyFive{} cities report in 2025. In 2023 (Table~\ref{tab:long},
+Fig.~\ref{fig:long}) the selected recency weight is $\lambda=\LamTwentyThree$, and
+walk-forward uses the same 2019 to 2022 data as the static model, so all three strategies
+give the same result. Their RMSE (\LongStaticTwentyThree{}) is close to the 2022 hold-out
+value (\AblLgbFThree{}), so the model does not decay in its first year.
+
+\begin{table*}[!t]
+\centering
+\caption{Longitudinal evaluation on observed days. Next day: the three strategies.
+Annual issue: forecasts made on 31 December of the previous year; the actual-weather
+variant is a diagnostic, not a forecast. 2026: the forecast uses no 2026 data, which serve
+only for scoring.}
+\label{tab:long}
+\scriptsize
+\input{tables/table5_longitudinal_2023_2025_and_2026.tex}
+\end{table*}
+
+In 2024 every strategy has an RMSE near \LongStaticTwentyFour{}, and Pretoria alone
+reaches \PtaStaticTwentyFour{}. Pretoria's record fails the data-quality screen of
+Section~\ref{sec:setup}. Its October to February mean is \PtaLowMean{}, against
+\PtaDevMean{} in the development years (ratio \PtaRatio{}); the median number of readings
+per day falls to \PtaReadings{}; and the series has a stuck run (\PtaStuck{}). Without the
+two flagged cities (Pretoria and East London), the 2024 RMSE is \ExStaticTwentyFour{}
+(static) and \ExAdaptTwentyFour{} (adaptive). Thanks to its sliding calibration window,
+the adaptive strategy still covers \PicpAdaptTwentyFour\% of 2024 days, against
+\PicpStaticTwentyFour\% for the static model, but with wider intervals
+(\MpiwAdaptTwentyFour{} against \MpiwStaticTwentyFour{}).
+
+In 2025 retraining does help. RMSE is \LongStaticTwentyFive{} (static),
+\LongWFTwentyFive{} (walk-forward) and \LongAdaptTwentyFive{} (adaptive). Most of the gain
+comes from Pretoria (\PtaStaticTwentyFive{} to \PtaAdaptTwentyFive{}) and Johannesburg
+(\JnbStaticTwentyFive{} to \JnbAdaptTwentyFive{}); without the flagged cities it shrinks to
+\ExStaticTwentyFive{} against \ExAdaptTwentyFive{}. Coverage is \PicpStaticTwentyFive\%,
+\PicpWFTwentyFive\% and \PicpAdaptTwentyFive\%. Pooled over the three years, the adaptive
+strategy lowers RMSE by \DAdaptStatic{} compared with the static model (CI
+$\CIAdaptStatic$, $p$\PAdaptStatic{}) and by \DAdaptWF{} compared with walk-forward
+($p$\PAdaptWF{}). For walk-forward against static, the bootstrap interval excludes zero
+($\CIWFStatic$), but the Wilcoxon test does not reject ($p$\PWFStatic{}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=6.09in]{figures/fig5_longitudinal_2023_2025_eval.png}
+\caption{(a) Next-day RMSE per test year and strategy; diamonds: without the cities
+flagged by the data-quality screen (post hoc diagnostic). (b) Coverage of the 80\%
+intervals, with the colours of (a).}
+\label{fig:long}
+\end{figure*}
+
+Forecasts issued before the year begins are harder. For 2023 the Phase 1 recursive
+forecast has an RMSE of \AnnualPOne{} and our annual-issue forecast \AnnualTwentyThree{}.
+The difference of \DAnnualPOne{} is not significant (CI $\CIAnnualPOne$,
+$p$\PAnnualPOne{}). Given the actual weather instead of climatology, the same model
+reaches \AnnualActTwentyThree{}, so part of the annual-issue error is unknown weather.
+The annual-issue intervals cover \AnnualPicpTwentyThree\%,
+\AnnualPicpTwentyFour\% and \AnnualPicpTwentyFive\% of days in 2023 to 2025.
+
+The 2026 forecast covers the \AnnualCitiesTwentySix{} cities that reported in 2025
+(Fig.~\ref{fig:fcst}). We scored it afterwards against \AnnualNTwentySix{} observed days up
+to \LastDateTwentySix{}. It has an RMSE of \AnnualTwentySix{}, a bias of
+$\AnnualBiasTwentySix$ and a coverage of only \AnnualPicpTwentySix\%. For Pretoria it
+predicts an annual mean of \PtaFcstMean{}, because it carries the suspect 2024 to 2025
+summer level into January, February and the last quarter (the observed 2025 mean was
+\PtaObsTwentyFive{}). Pretoria has 2026
+data only for April to August, so those months cannot be checked.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=6.94in]{figures/fig6_forecast_2026_conformal.png}
+\caption{Annual-issue 2026 forecast with 80\% conformal intervals for three cities, and
+the 2026 observations used only for the ex post check.}
+\label{fig:fcst}
+\end{figure*}
+
+In the 2022 multi-horizon backtest (Table~\ref{tab:horizon}), skill over persistence is
+\HSkillOne\% at $h=1$ (RMSE \HRmseOne{} against \HPersOne{}) and lowest at $h=7$
+(\HSkillSeven\%). RMSE is \HRmseThree{} at three days (persistence \HPersThree{}) and
+\HRmseThirty{} at thirty (\HPersThirty{}). Online CQR coverage ranges from \HPicpSeven\%
+to \HPicpThree\%.
+
+\begin{table}[!t]
+\centering
+\caption{Multi-horizon forecasts, observed 2022 days, with 80\% online CQR intervals.}
+\label{tab:horizon}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tables/table6_multihorizon_conformal.tex}
+\end{table}
+
+\subsection{Explainability}
+By TreeSHAP \cite{lundberg2020tree,lundberg2017shap}, the locked LightGBM model's mean
+absolute contribution splits into \ShapFTwo\% short-term PM2.5 features, \ShapFThree\%
+weather and \ShapFOne\% calendar and annual lags (Fig.~\ref{fig:shap}). Low minimum BLH and
+low VI raise the prediction. Lagged VI has a mean absolute SHAP value of \ShapVIHv{} on the
+Highveld and \ShapVICo{} at the coast, in line with winter inversions.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=7.07in]{figures/fig8_shap_explainability.png}
+\caption{(a) TreeSHAP values of the locked LightGBM model on observed 2022 days.
+(b) Mean absolute SHAP value by region.}
+\label{fig:shap}
+\end{figure*}

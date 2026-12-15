@@ -1,0 +1,38 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{What the protocol changes.} CatBoost's RMSE rises from \AuditFrozen{} to
+\AuditWinsObs{} with no change in features. Dropping imputed rows adds \AuditObsGap{}:
+within a city they all hold the same mean, which makes them easy targets. Inner-validation
+early stopping adds \AuditESGap{}, and the last two steps (causal imputation, winsorizing)
+pull in opposite directions. The near-100\% classification accuracy had a different cause,
+a label computed from an input.
+
+\textbf{Weather and space.} Coastal PM2.5 follows boundary layer height and ventilation.
+On the Highveld the strongest correlations are with temperature, humidity and rain,
+although SHAP gives the lagged ventilation index more weight there. An operational system
+would need a weather forecast, since only \AblLagShare\% of the weather gain survives
+without same-day fields. For held-out cities, weather and terrain reduce the pooled error
+and give each unmonitored town an estimate of its own, though Klerksdorp and Middelburg
+stay hard to predict from their neighbours. The ST-GNN lost to gradient boosting in both
+time and space. Twelve nodes may simply be too few, since IGNNK and PM2.5-GNN were built for much denser
+networks \cite{wu2021ignnk,wang2020pm25gnn}.
+
+\textbf{Risk classes.} Persistence won the six-class task on 2023 to 2025 and lost it to
+CatBoost with SMOTE on 2022, so we leave that question open. The alert is clearer. Out of
+100 days above AQI 100, the logistic model warns of \AlertLrRecall{} and persistence of
+\AlertPersRecall{}; in exchange, about half of its warnings are false (precision
+\AlertLrPrec\%, against \AlertPersPrec\%). A clinic preparing for asthma patients may accept
+that trade. A school cancelling outdoor sport may not.
+
+\textbf{Drift and data quality.} RQ4 turns largely on Pretoria. With an RMSE of
+\PtaStaticTwentyFour{} it pulls the static model's 2024 figure up to
+\LongStaticTwentyFour{}, against \ExStaticTwentyFour{} without the two flagged cities. Much
+of the benefit of retraining comes from there too: leave those cities out, and 2025 RMSE is
+\ExAdaptTwentyFive{} adaptive and \ExStaticTwentyFive{} static. A simple stuck-value rule
+would have caught the station in August 2024. Intervals coped better than point forecasts,
+covering \PicpAdaptTwentyFour\% of 2024 days with the sliding window
+(\PicpStaticTwentyFour\% fixed). We would not use the annual forecasts for single days.
+Even with real 2023 weather their RMSE is \AnnualActTwentyThree{}, worse than the next-day
+model's \LongStaticTwentyThree{}; without it they are no better than the Phase 1 recursion
+at the usual significance level ($p$\PAnnualPOne{}).
