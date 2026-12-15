@@ -1,0 +1,25 @@
+\begin{abstract}
+Morapedi and Obagbuwa predicted daily PM2.5 in South African cities with CatBoost and
+XGBoost, using calendar fields and annual lags. We audit that pipeline, correct it and
+extend it. In the 2022 test year \ImputedTwentyTwo\% of the rows were imputed with period
+means, and early stopping monitored the same year. After correction, CatBoost's RMSE on
+observed days is \AuditWinsObs{} AQI units instead of \AuditFrozen{}. LightGBM with recent
+PM2.5 lags and ERA5 weather reaches \AblLgbFThree{} (persistence \RmsePersist{}), and
+weather supplies \AblLgbDWeather{} of the reduction. Weather and terrain also lower pooled
+leave-one-city-out RMSE, from \LocoPooledC{} to \LocoPooledF{}; a spatiotemporal graph
+neural network on the same twelve stations gets \GnnPooled{}. Trained only to 2022,
+LightGBM has an RMSE of \LongStaticTwentyThree{} in 2023 and \LongStaticTwentyFour{} in
+2024, when Pretoria's readings fail a data-quality screen. Yearly recency-weighted
+retraining takes \DAdaptStatic{} off the pooled 2023 to 2025 RMSE ($p$\PAdaptStatic{}).
+For next-day AQI class, persistence has the highest macro-F1 (\ClsPersFOne{}; best
+classifier \ClsSvmBal{}). A class-weighted logistic alert finds \AlertLrRecall\% of days
+above AQI 100 (persistence \AlertPersRecall\%) at \AlertLrPrec\% precision (persistence
+\AlertPersPrec\%). A 2026 forecast made without 2026 data has an RMSE of
+\AnnualTwentySix{}, and its 80\% intervals cover \AnnualPicpTwentySix\% of
+\AnnualNTwentySix{} observed days.
+\end{abstract}
+
+\begin{IEEEkeywords}
+PM2.5 forecasting, data leakage, concept drift, conformal prediction, graph neural
+networks, South Africa
+\end{IEEEkeywords}

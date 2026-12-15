@@ -1,0 +1,32 @@
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Machine learning for PM2.5.} Di et al.\ \cite{di2019} combine a neural network, a
+random forest and gradient boosting over the contiguous United States, with satellite,
+land-use and reanalysis inputs; a review \cite{rybarczyk2018} covers similar models. For
+South Africa, Morapedi and Obagbuwa \cite{morapedi2023} had CatBoost
+\cite{prokhorenkova2018} and XGBoost \cite{chen2016xgboost} but only calendar, coordinates
+and past PM2.5. Our inputs sit between the two (reanalysis and terrain, no satellite), and
+LightGBM \cite{ke2017lightgbm} is a third booster.
+
+\textbf{Meteorology and regime change.} Grange and Carslaw \cite{grange2019} use random
+forests to strip weather out of a pollution series. Doing this for the 2020 lockdowns, Shi
+et al.\ \cite{shi2021covid} find smaller effects than expected. We do the reverse and keep
+weather as a predictor. Boundary layer height and a ventilation index, both from ERA5
+\cite{hersbach2020}, are there for the Highveld, where stable winter air traps emissions
+near the ground \cite{tyson2000,lourens2012}.
+
+\textbf{Spatial and graph models.} STGCN \cite{yu2018stgcn} was built for road traffic, and
+PM2.5-GNN \cite{wang2020pm25gnn} adds wind transport between Chinese cities. Both need past
+readings at every node. IGNNK \cite{wu2021ignnk} does not, because it trains with random
+nodes masked; our ST-GNN borrows that step. As a cheaper neighbour signal, the boosters get
+an inverse-distance average \cite{shepard1968}.
+
+\textbf{Leakage, drift and uncertainty.} Kaufman et al.\ \cite{kaufman2012leakage} call it
+the no-time-machine requirement: a model may use only what was known when the prediction
+was made. Our imputation, lags and time-ordered splits \cite{bergmeir2012,tashman2000}
+enforce it. From the drift strategies surveyed in \cite{gama2014} we take yearly
+retraining and gradual forgetting. Intervals use CQR \cite{romano2019cqr}, a conformal
+method \cite{vovk2005} whose width varies with the input. Adaptive conformal inference
+\cite{gibbs2021aci} handles shift by adjusting the miscoverage level; we keep the level
+fixed and slide the calibration window.

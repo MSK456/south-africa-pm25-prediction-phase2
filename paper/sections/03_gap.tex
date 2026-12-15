@@ -1,0 +1,28 @@
+\section{Research Gap and Problem Formulation}
+\label{sec:gap}
+
+\textbf{Gap.} Because of these faults, \cite{morapedi2023} leaves four practical questions
+open. How large is the error on a day that was actually measured? What is PM2.5 in Kuruman,
+if the model knows nothing about the town except its coordinates? Can tomorrow's AQI class
+be predicted at all? And does a model from 2022 still work in 2025? Each becomes one task.
+
+\textbf{Formulation.} Let $\mathcal{V}$ be the twelve monitored cities and
+$\mathcal{U}$ the six unmonitored municipalities (Kimberley, Kuruman, Lebowakgomo,
+Mahikeng, Upington, Vryburg). For city $i$ and day $t$ we observe $y_{i,t}$ when
+$m_{i,t}=0$. Weather $\mathbf{w}_{i,t}$ is known for every $i\in\mathcal{V}\cup\mathcal{U}$,
+and so is static geography $\mathbf{g}_i$. We study four tasks:
+\begin{enumerate}
+\item \emph{Next-day regression}: estimate $y_{i,t}$ from $\{y_{j,s}: s<t\}$,
+$\mathbf{w}_{i,\le t}$ and $\mathbf{g}_i$ (RQ1).
+\item \emph{Spatial estimation}: estimate $y_{i,t}$ for a city whose own history is never
+seen, from $\mathbf{w}_{i,\le t}$, $\mathbf{g}_i$ and $\{y_{j,s}: j\neq i, s<t\}$ (RQ2).
+\item \emph{Risk classification}: predict $\mathrm{AQI}(y_{i,t+h})$, $h\in\{1,3\}$, from
+what is known at the end of day $t$ (RQ3).
+\item \emph{Longitudinal forecasting}: train on the years before $Y$, predict $Y$, and give
+80\% prediction intervals whose empirical coverage (PICP) stays close to nominal (RQ4).
+\end{enumerate}
+\textbf{Assumptions and scope.} Values throughout are WAQI city-median AQI sub-indices;
+they are not concentrations. In task 1, same-day ERA5 weather plays the role of a perfect
+forecast, and we check how much this matters by rerunning with lagged weather only. Tasks
+3 and 4 see nothing but climatological weather for the target day. Metrics are computed
+on observed days unless we say otherwise.
